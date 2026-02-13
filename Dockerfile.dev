@@ -1,0 +1,29 @@
+FROM ubuntu:22.04
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+RUN apt-get update \
+  && apt-get install -y --no-install-recommends \
+    build-essential \
+    ca-certificates \
+    cmake \
+    curl \
+    git \
+    liblua5.1-0-dev \
+    lua5.1 \
+    luarocks \
+    ninja-build \
+    pkg-config \
+    python3 \
+    python3-pip \
+    unzip \
+    zip \
+  && rm -rf /var/lib/apt/lists/*
+
+RUN luarocks install busted
+
+WORKDIR /app
+
+COPY . /app
+
+CMD ["bash"]
