@@ -1,8 +1,27 @@
-# Kindle Highlight Plugin
+# KOReader Highlight Menu Sorter
 
-Containerized development and tests for the highlight menu sorter plugin.
+This plugin lets you reorder and hide the actions in KOReader's selection/highlight popup menu (the buttons that appear after you select text or edit a highlight). It also auto-discovers actions added by other plugins so they appear in the menu and can be reordered.
 
-See `ARCHITECTURE.md` for module and data flow details.
+See `menu_sorter.koplugin/README.md` for end-user usage and `ARCHITECTURE.md` for internal design.
+
+## What it does
+
+- Shows an in-app "Manage Highlight Menu" screen to move actions up/down and hide/show them.
+- Keeps all existing menu keys intact for compatibility with other plugins.
+- Automatically appends unknown actions (from other plugins) to the end until you order them.
+- Provides a reset button so you can always return to defaults.
+
+## Install (device)
+
+1. Copy `menu_sorter.koplugin` into your KOReader `plugins/` directory.
+2. Restart KOReader.
+3. Open the main menu and choose "Manage Highlight Menu".
+
+## Usage
+
+- Select text once to discover available actions.
+- Use the list to move actions or hide them.
+- Use "Reset to default" any time to recover.
 
 ## Tests (container)
 
