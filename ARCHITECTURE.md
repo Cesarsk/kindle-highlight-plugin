@@ -16,6 +16,32 @@ This project is a KOReader plugin that reorders and hides highlight menu actions
    - Honors `show_in_highlight_dialog_func` per button.
    - Persists updated `known` labels.
 
+## Architecture diagram
+
+```
+                         +---------------------------+
+                         |  KOReader ReaderHighlight |
+                         |  onShowHighlightMenu()    |
+                         +--------------+------------+
+                                        |
+                                        v
+  +---------------------+     +---------+----------+     +------------------+
+  | settings.lua        |     | patch_readerhighlight |   | ui_manage_menu  |
+  | load/save config    |<--->| wraps menu builder |<--->| Manage Highlight |
+  +----------+----------+     +---------+----------+     | Menu screen      |
+             |                          |                +--------+---------+
+             v                          v                         |
+  +---------------------+     +--------------------+               |
+  | logic.lua           |     | ButtonDialog       |               |
+  | order/hide/migrate  |     | highlight menu UI  |               |
+  +----------+----------+     +--------------------+               |
+             ^                                                    v
+             |                                           +------------------+
+             +-------------------------------------------| main.lua         |
+                                                         | menu registration|
+                                                         +------------------+
+```
+
 ## Data model
 
 Config stored under the plugin settings key:
